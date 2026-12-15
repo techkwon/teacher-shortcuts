@@ -37,7 +37,7 @@ const clean = s => s.toLowerCase().normalize('NFC').replace(/[\s·]/g,'');
 const installKey = document.querySelector('meta[name="install-key"]')?.getAttribute('content');
 const installHelp = installKey
  ? '설치 시작을 누르면 이 Mac의 단축어 앱이 열립니다. 이름과 동작을 확인하고 ‘단축어 추가’를 누르세요.'
- : '설치 파일을 받은 뒤 Mac에서 .shortcut 파일을 열고 ‘단축어 추가’를 누르세요. 브라우저에서 저장을 물으면 다운로드를 허용하세요.';
+ : '‘설치 파일 받기’ → Finder에서 받은 .shortcut 파일 두 번 클릭 → 단축어 앱에서 내용 확인 후 ‘단축어 추가’. 브라우저가 물으면 다운로드를 허용하세요.';
 $('#install-help').textContent=installHelp;
 const saved = new Set();
 const items = [...catalog.items].sort((a,b)=>Number(a.id.slice(1))-Number(b.id.slice(1)));
@@ -134,7 +134,7 @@ function info(which){
  <li>학교급과 업무를 고르고 제목을 눌러 입력값과 결과 예시를 확인하세요.</li>
  <li>${installHelp} 브라우저나 macOS가 앱 열기를 물으면 선택한 파일이 맞는지 확인하세요. 같은 이름이 있다면 기존 항목을 덮어쓰지 마세요.</li>
  <li>단축어 앱에서 파일 이름 앞의 번호를 검색하고 실행 버튼을 누르세요. 질문에 차례로 답한 뒤 결과 창에서 필요한 내용을 복사하세요.</li></ol>
- <h3>설치 전 확인</h3><p>${installKey?'로컬 서버가 서명 파일을 단축어 앱에 전달합니다. 추가 화면이 열리지 않으면 다운로드 후 Finder에서 파일을 두 번 클릭하세요.':'이 페이지에서는 설치 파일만 내려받습니다. 공개 HTTPS 파일을 앱에 직접 추가하는 기능은 확인되지 않았습니다. Finder에서 파일을 두 번 클릭하거나 단축어 앱으로 드래그하세요.'}</p>
+ <h3>설치 전 확인</h3><p>${installKey?'로컬 서버가 서명 파일을 단축어 앱에 전달합니다. 추가 화면이 열리지 않으면 다운로드 후 Finder에서 파일을 두 번 클릭하세요.':'이 페이지에서는 설치 파일만 내려받습니다. 이 Mac에서 공개 HTTPS 주소로 직접 가져오기는 실패했습니다. Finder에서 파일을 두 번 클릭하거나 단축어 앱으로 드래그하세요.'}</p>
  <p>‘열기’나 ‘단축어 추가’를 취소하면 설치되지 않습니다. 설치 후에는 앱에서 번호를 검색해 직접 확인하세요.</p>
  <h3>입력할 때</h3><p>학생 이름과 학번 대신 가상 기호나 집계한 수를 쓰세요. 계산은 양의 정수로, 목록은 빈 줄 없이 한 줄에 하나씩 입력하세요. 나눗셈은 분모에 0을 넣지 마세요.</p>
  <p>문구와 양식은 직접 검토하고 필요한 곳에 복사하세요. 단축어는 예약, 외부 자료 조회, 발송, 나이스 등록이나 AI 분석·판정을 하지 않습니다.</p>
@@ -143,10 +143,10 @@ function info(which){
  show(`<h2 id="heading">출처와 검증 기록</h2>
  <p>2026. 12. 15. · macOS 27.2.1</p>
  <h3>파일과 실행 확인</h3>
- <p>서명 및 원본 동작 대조 ${items.length}개<br>HTTP 다운로드 대조 ${checks.download.length}개<br>브라우저 클릭 다운로드 ${checks.browser.length}개<br>검증용 Mac에서 추가·가상 입력 결과 확인 ${checks.native.length}개<br>앱 동작 미확인 ${items.length-checks.native.length}개</p>
+ <p>서명 및 원본 동작 대조 ${items.length}개<br>로컬 HTTP 다운로드 대조 ${checks.download.length}개<br>로컬 브라우저 클릭 다운로드 ${checks.browser.length}개<br>검증용 Mac에서 추가·가상 입력 결과 확인 ${checks.native.length}개<br>앱 동작 미확인 ${items.length-checks.native.length}개</p>
  <p class="note">개별 검증 결과는 제목을 눌러 확인하세요. 다운로드와 실행 기록은 파일 내용(SHA-256) 기준입니다. 앱 검증 후 제목과 파일명 31개를 바꾸고, 입력 예시 6개의 범위 표기를 고쳤습니다. 이 사이트는 사용자의 설치 상태를 조회하지 않습니다. 결과 예시는 가상 입력으로 만든 미리보기입니다.</p>
  ${checks.installButton?.length?`<p class="note">설치 시작 버튼부터 실행한 항목은 ${checks.installButton.join(', ')}입니다. ${checks.installPost.length}개는 같은 로컬 설치 요청을 보내 앱에서 직접 실행했습니다. 추가한 테스트 항목은 모두 삭제했습니다.</p>`:''}
- <p class="note">별도 시험에서 E001의 로컬 HTTP 주소로 직접 가져오기는 1회 실패했습니다. 이 시도는 성공 건수에서 제외했습니다. 공개 HTTPS 주소의 직접 추가는 미확인입니다.</p>
+ <p class="note">E001은 이 Mac에서 로컬 HTTP와 공개 HTTPS 주소로 직접 가져오기를 각각 한 번 시도했지만 모두 유효하지 않은 URL로 거절됐습니다. 두 건은 성공 집계에서 제외했습니다. 공개 사이트에서 다운로드한 E001 파일은 ‘단축어 추가’ 미리보기까지 확인하고 추가하지 않고 닫았습니다.</p>
  <h3>교사 업무 조사</h3><p>교육부와 교육청 자료에서 학교급별 반복 업무를 추렸습니다. 업무별 도구와 예시는 자체 제작했습니다. 아래 링크는 외부 기관의 공개 자료입니다.</p>
  ${Object.keys(catalog.sources).map(source).join('')}
  <h3>Apple 서명</h3><p><a href="https://support.apple.com/en-gb/guide/shortcuts-mac/apd455c82f02/mac" target="_blank" rel="noreferrer">Apple의 명령줄 서명 안내 ↗</a></p><p class="note">서명할 때 Apple에서 생성 파일의 사본을 받아 검증합니다. 사이트에서 학생 정보나 입력 내용을 수집하지 않습니다.</p>`);
