@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>교실맥 · 교사용 Mac 단축어 300개</title>
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="style.css">
+<script src="catalog.js" defer></script>
+<script src="results.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<header><div class="wrap bar">
+<a class="brand" href="index.html"><img src="mark.svg" width="37" height="37" alt="">교실맥</a>
+<nav aria-label="자료실 메뉴">
+<button data-info="guide"><i data-icon="book"></i>사용법</button>
+<button data-info="sources"><i data-icon="docs"></i>출처·검증</button>
+<button id="saved" aria-pressed="false"><i data-icon="bookmark"></i>보관함 <b>0</b></button>
+</nav>
+</div></header>
+<main>
+<section class="hero">
+<div class="wrap intro">
+<div class="pitch">
+<h1>선생님을 위한 <span>Mac 단축어</span></h1>
+<p>직접 입력한 내용으로 안내문과 활동지를 만들고, 수량과 시간을 계산하세요.</p>
+<div class="find"><i data-icon="search"></i><input id="query" type="search" placeholder="단축어 이름, 업무 또는 번호 검색" aria-label="단축어 검색" autocomplete="off"><kbd>/</kbd></div>
+</div>
+<img class="desk" src="desk.svg" alt="">
+</div></section>
+<div class="wrap workspace">
+<div id="schools" class="tabs" role="group" aria-label="학교급"></div>
+<div class="tools">
+<div id="cats" role="group" aria-label="업무 분류"></div>
+<label class="sort"><i data-icon="filter"></i><select id="type" aria-label="동작 종류"><option value="">모든 동작</option><option>문구 작성</option><option>계산</option><option>일괄 변환</option><option>무작위 추첨</option><option>줄 수 집계</option></select><i data-icon="down"></i></label>
+</div>
+<p id="install-help" class="note"></p>
+<div id="status" role="status"></div>
+<section id="cards" aria-label="단축어 목록"></section>
+<button id="more"></button>
+</div>
+</main>
+<footer><div class="wrap">교실맥 <span>Mac용 단축어 자료실</span><button data-info="sources">업무 조사와 테스트 기록 ↗</button></div></footer>
+<dialog aria-labelledby="heading"><button id="close" aria-label="닫기"><i data-icon="close"></i></button><div id="body"></div></dialog>
+<div id="notice" role="status"></div>
+</body></html>

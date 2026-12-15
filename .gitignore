@@ -1,0 +1,26 @@
+# Publish only the static library and the files required to use and check it.
+*
+!/.gitignore
+!/README.md
+!/serve.py
+!/교실맥 열기.command
+!/.github/
+!/.github/workflows/
+!/.github/workflows/pages.yml
+!/tools/
+!/tools/check_pages.py
+!/docs/
+!/docs/조사.md
+!/data/
+!/data/sources.json
+!/site/
+!/site/.nojekyll
+!/site/index.html
+!/site/style.css
+!/site/mark.svg
+!/site/desk.svg
+!/site/app.js
+!/site/catalog.js
+!/site/results.js
+!/site/files/
+!/site/files/*.shortcut
