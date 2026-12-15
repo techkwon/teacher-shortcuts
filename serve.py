@@ -13,6 +13,8 @@ from pathlib import Path
 from typing import ClassVar
 from urllib.parse import quote, urlsplit
 
+from tools import seo
+
 SITE = Path(__file__).resolve().parent / "site"
 HOST = "127.0.0.1:8765"
 ORIGIN = "http://" + HOST
@@ -50,6 +52,7 @@ def file_for(code):
 
 
 class Library(SimpleHTTPRequestHandler):
+    pages: ClassVar = {}
     extensions_map: ClassVar = {
         **SimpleHTTPRequestHandler.extensions_map,
         ".shortcut": "application/octet-stream",
@@ -59,6 +62,14 @@ class Library(SimpleHTTPRequestHandler):
         if self.headers.get("Host") != HOST:
             self.send_error(403)
             return None
+        key = urlsplit(self.path).path[1:]
+        if key in self.pages:
+            data = self.pages[key]
+            self.send_response(200)
+            self.send_header("Content-Type", self.guess_type(key) + "; charset=utf-8")
+            self.send_header("Content-Length", str(len(data)))
+            self.end_headers()
+            return io.BytesIO(data)
         if sys.platform == "darwin" and urlsplit(self.path).path in (
             "/",
             "/index.html",
@@ -133,6 +144,7 @@ class Library(SimpleHTTPRequestHandler):
 
 
 if __name__ == "__main__":
+    Library.pages = seo.build(SITE)
     handler = partial(Library, directory=str(SITE))
     with ThreadingHTTPServer(("127.0.0.1", 8765), handler) as server:
         print(ORIGIN, flush=True)

@@ -4,46 +4,91 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#f6ecff">
+<meta name="description" content="초등학교, 중학교, 고등학교 선생님을 위한 Mac 단축어 300개. 수업 준비, 학급 운영, 안내문 작성, 수량 계산에 쓸 단축어를 찾아보세요.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; connect-src 'self'; base-uri 'none'; form-action 'none'">
-<title>교실맥 · 교사용 Mac 단축어 300개</title>
-<link rel="icon" href="mark.svg">
-<link rel="stylesheet" href="style.css">
+<title>교실맥 | 초·중·고 교사용 맥 단축어 300개</title>
+<link rel="canonical" href="https://techkwon.github.io/teacher-shortcuts/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:site_name" content="교실맥">
+<meta property="og:title" content="교실맥 | 초·중·고 교사용 맥 단축어 300개">
+<meta property="og:description" content="수업 준비, 학급 운영, 평가 기록까지. 학교급별 Mac 단축어의 입력과 결과 예시를 확인하고 iCloud로 추가하세요.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://techkwon.github.io/teacher-shortcuts/">
+<meta property="og:image" content="https://techkwon.github.io/teacher-shortcuts/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="맥북과 오리 선생님, 교실맥 교사용 단축어 300개">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://techkwon.github.io/teacher-shortcuts/share.png">
+<link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="favicon-96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="apple-touch-icon.png" sizes="180x180">
+<link rel="manifest" href="site.webmanifest">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"CollectionPage","name":"교실맥 | 초·중·고 교사용 맥 단축어 300개","url":"https://techkwon.github.io/teacher-shortcuts/","description":"한국 교사를 위한 학교급별 Mac 단축어 자료실","inLanguage":"ko-KR","image":"https://techkwon.github.io/teacher-shortcuts/share.png","mainEntity":{"@type":"ItemList","numberOfItems":3,"itemListElement":[
+ {"@type":"ListItem","position":1,"name":"초등학교 단축어","url":"https://techkwon.github.io/teacher-shortcuts/elementary.html"},
+ {"@type":"ListItem","position":2,"name":"중학교 단축어","url":"https://techkwon.github.io/teacher-shortcuts/middle.html"},
+ {"@type":"ListItem","position":3,"name":"고등학교 단축어","url":"https://techkwon.github.io/teacher-shortcuts/high.html"}]}}
+</script>
+<link rel="stylesheet" href="style.css?v=lavender">
+<link rel="preload" as="image" href="desk.webp">
 <script src="catalog.js" defer></script>
 <script src="results.js" defer></script>
-<script src="app.js" defer></script>
+<script src="app.js?v=lavender" defer></script>
 </head>
 <body>
 <header><div class="wrap bar">
-<a class="brand" href="index.html"><img src="mark.svg" width="37" height="37" alt="">교실맥</a>
+<a class="brand" href="index.html"><img src="mark.png" width="50" height="50" alt="">교실맥</a>
 <nav aria-label="자료실 메뉴">
-<button data-info="guide"><i data-icon="book"></i>사용법</button>
-<button data-info="sources"><i data-icon="docs"></i>출처·검증</button>
-<button id="saved" aria-pressed="false"><i data-icon="bookmark"></i>보관함 <b>0</b></button>
+<button data-info="guide"><i class="icon guide"></i>사용법</button>
+<button data-info="sources"><i class="icon docs"></i>출처·검증</button>
+<button id="saved" aria-pressed="false"><i class="icon bookmark"></i>보관함 <b>0</b></button>
 </nav>
 </div></header>
 <main>
 <section class="hero">
 <div class="wrap intro">
 <div class="pitch">
-<h1>선생님을 위한 <span>Mac 단축어</span></h1>
-<p>직접 입력한 내용으로 안내문과 활동지를 만들고, 수량과 시간을 계산하세요.</p>
-<div class="find"><i data-icon="search"></i><input id="query" type="search" placeholder="단축어 이름, 업무 또는 번호 검색" aria-label="단축어 검색" autocomplete="off"><kbd>/</kbd></div>
+<h1>선생님을 위한<br><span>Mac 단축어<svg viewBox="0 0 300 22" preserveAspectRatio="none" aria-hidden="true"><path d="M6 16Q127 -2 294 11" fill="none" stroke="#ff98c6" stroke-width="11" stroke-linecap="round" pathLength="1"/></svg></span></h1>
+<p>수업 준비부터 학급 운영까지, 교사용 단축어 300개를 한곳에서.</p>
+<div class="find"><label for="query"><i class="icon search"></i></label><input id="query" type="search" placeholder="단축어 이름, 업무 또는 번호 검색" aria-label="단축어 검색" autocomplete="off"><button id="clear" aria-label="검색어 지우기"><i class="icon close"></i></button><kbd>/</kbd></div>
 </div>
-<img class="desk" src="desk.svg" alt="">
+<div class="scene" aria-hidden="true">
+ <div class="aura"></div><div class="orbit"><b></b><b></b></div>
+ <span class="pearl"></span><span class="pearl lilac"></span><span class="pearl mini"></span>
+ <div class="flight">
+  <svg viewBox="0 0 240 110" fill="none"><path d="M3 86C98 140 141 12 77 40C20 66 113 144 232 19" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="6 8"/></svg>
+  <i class="icon plane"></i>
+ </div>
+ <div class="model"><img class="desk" src="desk.webp" alt="" fetchpriority="high" width="1200" height="800"><div class="display"></div></div>
+ <div class="glints"></div>
+ <i class="icon command"></i><i class="icon sparkle star1"></i><i class="icon sparkle star2"></i><i class="icon sparkle star3"></i>
+</div>
+<button class="magic" aria-label="오리 선생님 축하 모션 재생" title="오리 선생님을 눌러 보세요"></button>
+<button id="motion" aria-label="모션 정지" title="모션 정지"><i class="icon pause"></i></button>
 </div></section>
 <div class="wrap workspace">
+<div class="grades">
 <div id="schools" class="tabs" role="group" aria-label="학교급"></div>
+<button class="guide-link" data-info="guide"><i class="icon cloud"></i>설치 안내<i class="icon right"></i></button>
+</div>
 <div class="tools">
 <div id="cats" role="group" aria-label="업무 분류"></div>
-<label class="sort"><i data-icon="filter"></i><select id="type" aria-label="동작 종류"><option value="">모든 동작</option><option>문구 작성</option><option>계산</option><option>일괄 변환</option><option>무작위 추첨</option><option>줄 수 집계</option></select><i data-icon="down"></i></label>
+<label class="sort"><i class="icon filter"></i><select id="type" aria-label="동작 종류"><option value="">모든 동작</option><option>문구 작성</option><option>계산</option><option>일괄 변환</option><option>무작위 추첨</option><option>줄 수 집계</option></select><i class="icon down"></i></label>
 </div>
-<p id="install-help" class="note"></p>
 <div id="status" role="status"></div>
 <section id="cards" aria-label="단축어 목록"></section>
 <button id="more"></button>
 </div>
 </main>
-<footer><div class="wrap">교실맥 <span>Mac용 단축어 자료실</span><button data-info="sources">업무 조사와 테스트 기록 ↗</button></div></footer>
-<dialog aria-labelledby="heading"><button id="close" aria-label="닫기"><i data-icon="close"></i></button><div id="body"></div></dialog>
+<section class="browse wrap"><h2>학교급별 단축어 모음</h2>
+<a href="elementary.html"><i class="icon pack"></i>초등학교 단축어 100개<i class="icon right"></i></a>
+<a href="middle.html"><i class="icon book"></i>중학교 단축어 100개<i class="icon right"></i></a>
+<a href="high.html"><i class="icon cap"></i>고등학교 단축어 100개<i class="icon right"></i></a>
+</section>
+<footer><div class="wrap"><img src="mark.png" alt="" width="32" height="32">교실맥 <span>Mac용 단축어 자료실</span><button data-info="sources">업무 조사와 테스트 기록<i class="icon right"></i></button></div></footer>
+<dialog aria-labelledby="heading"><button id="close" aria-label="닫기"><i class="icon close"></i></button><div id="body"></div></dialog>
 <div id="notice" role="status"></div>
 </body></html>

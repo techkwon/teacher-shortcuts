@@ -13,15 +13,28 @@ from http.server import HTTPServer, SimpleHTTPRequestHandler
 from pathlib import Path
 from urllib.parse import quote
 
+if __package__:
+    from . import seo
+else:
+    import seo
+
 ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / "site"
 STAGE = ROOT / ".test" / "pages" / "teacher-shortcuts"
 ASSETS = {
     ".nojekyll",
+    "site.webmanifest",
+    "favicon.ico",
+    "favicon-96.png",
+    "apple-touch-icon.png",
+    "icon-192.png",
+    "icon-512.png",
+    "share.png",
     "index.html",
     "style.css",
-    "desk.svg",
-    "mark.svg",
+    "desk.webp",
+    "icons.webp",
+    "mark.png",
     "catalog.js",
     "results.js",
     "app.js",
@@ -31,7 +44,12 @@ ASSETS = {
 class AssetLinks(HTMLParser):
     def handle_starttag(self, tag, attrs):
         for key, value in attrs:
-            if key in {"href", "src"} and value not in ASSETS:
+            if key in {"href", "src"} and value not in ASSETS | {
+                "app.js?v=lavender",
+                "style.css?v=lavender",
+                seo.BASE,
+                *(grade[1] for grade in seo.GRADES.values()),
+            }:
                 raise ValueError(f"예상하지 않은 정적 경로: {value}")
 
 
@@ -87,7 +105,15 @@ def stage():
             raise ValueError(name)
         shutil.copyfile(files.pop(name), target)
 
-    allowed = ASSETS | {"files"} | {"files/" + item["file"] for item in items}
+    pages = seo.build(SITE)
+    for name, data in pages.items():
+        target = STAGE / name
+        if target.is_symlink() or target.parent != STAGE:
+            raise ValueError(name)
+        target.write_bytes(data)
+    allowed = (
+        ASSETS | set(pages) | {"files"} | {"files/" + item["file"] for item in items}
+    )
     actual = {
         unicodedata.normalize("NFC", p.relative_to(STAGE).as_posix())
         for p in STAGE.rglob("*")
@@ -109,6 +135,10 @@ def verify(items):
     targets = {
         name: hashlib.sha256((SITE / name).read_bytes()).hexdigest() for name in ASSETS
     }
+    pages = seo.build(SITE)
+    targets.update(
+        {name: hashlib.sha256(data).hexdigest() for name, data in pages.items()}
+    )
     targets.update({"files/" + item["file"]: item["sha256"] for item in items})
     with HTTPServer(("127.0.0.1", 0), handler) as server:
         thread = threading.Thread(target=server.serve_forever, daemon=True)
@@ -136,5 +166,5 @@ if __name__ == "__main__":
     catalog = stage()
     verify(catalog)
     print(
-        f"/{STAGE.name}/ HTTP 200 및 SHA-256 일치 · 단축어 {len(catalog)}개, 정적 파일 {len(ASSETS)}개"
+        f"/{STAGE.name}/ HTTP 200 및 SHA-256 일치 · 단축어 {len(catalog)}개, 정적 파일 {len(ASSETS)}개, 생성 파일 {len(seo.build(SITE))}개"
     )
