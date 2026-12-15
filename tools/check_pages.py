@@ -45,7 +45,7 @@ class AssetLinks(HTMLParser):
     def handle_starttag(self, tag, attrs):
         for key, value in attrs:
             if key in {"href", "src"} and value not in ASSETS | {
-                "app.js?v=lavender",
+                "app.js?v=lavender-2",
                 "style.css?v=lavender",
                 seo.BASE,
                 *(grade[1] for grade in seo.GRADES.values()),

@@ -155,8 +155,10 @@ function info(which){
  <p>서명 및 원본 동작 대조 ${items.length}개<br>로컬 HTTP 다운로드 대조 ${checks.download.length}개<br>로컬 브라우저 클릭 다운로드 ${checks.browser.length}개<br>검증용 Mac에서 추가·가상 입력 결과 확인 ${checks.native.length}개<br>앱 동작 미확인 ${items.length-checks.native.length}개</p>
  <p class="note">개별 검증 결과는 제목을 눌러 확인하세요. 다운로드와 실행 기록은 파일 내용(SHA-256) 기준입니다. 앱 검증 후 제목과 파일명 31개를 바꾸고, 입력 예시 6개의 범위 표기를 고쳤습니다. 이 사이트는 사용자의 설치 상태를 조회하지 않습니다. 결과 예시는 가상 입력으로 만든 미리보기입니다.</p>
  ${checks.installButton?.length?`<p class="note">설치 시작 버튼부터 실행한 항목은 ${checks.installButton.join(', ')}입니다. ${checks.installPost.length}개는 같은 로컬 설치 요청을 보내 앱에서 직접 실행했습니다. 추가한 테스트 항목은 모두 삭제했습니다.</p>`:''}
- <p class="note">E001의 .shortcut 파일 주소를 단축어 앱에 직접 전달한 시험은 로컬 HTTP와 공개 HTTPS에서 각각 한 번 실패했습니다. 두 건은 성공 집계에서 제외했습니다. 공개 사이트에서 받은 E001 파일을 열어 ‘단축어 추가’ 미리보기까지 확인하고 추가하지 않고 닫았습니다. 위 실행 건수는 로컬 파일 기준이며 Apple의 iCloud 공유 링크를 통한 설치는 포함하지 않습니다.</p>
- ${hasSharedLinks?`<h3>iCloud 공유 링크</h3><p>Apple 공유 링크 ${sharedCount}개에서 이름과 서명된 단축어의 동작을 원본과 대조했습니다. E001은 공유 주소를 Mac 단축어 앱에서 직접 열어 추가하고 가상 입력 결과를 확인한 뒤 시험 항목을 삭제했습니다. 나머지 링크의 앱 설치·실행은 확인하지 않았습니다.</p>`:''}
+ <h3>공개 사이트에서 설치 확인</h3>
+ <p>설치 파일 300개의 SHA-256을 배포본과 대조했습니다. E001은 ‘설치 파일 받기’로 내려받아 열고 Mac 단축어 앱에 추가해 가상 입력 결과를 확인했습니다.</p>
+ ${hasSharedLinks?`<p>Apple 공유 링크 ${sharedCount}개에서 이름과 서명된 동작을 원본과 대조했습니다. Safari에서 ‘iCloud로 추가’를 눌러 초등 E002, 중등 M002, 고등 H002를 추가하고 가상 입력 결과를 확인했습니다. E001은 별도로 iCloud 주소를 앱에서 열어 실행했습니다. 나머지 296개는 iCloud를 통한 추가·실행을 확인하지 않았습니다.</p>`:''}
+ <p class="note">시험 항목은 삭제했습니다. 공개 경로 시험은 위 로컬 실행 건수에 더하지 않았습니다. E001의 .shortcut 파일 주소를 앱에 직접 전달한 시험은 로컬 HTTP와 공개 HTTPS에서 각각 한 번 실패했습니다.</p>
  <h3>교사 업무 조사</h3><p>교육부와 교육청 자료에서 학교급별 반복 업무를 추렸습니다. 업무별 도구와 예시는 자체 제작했습니다. 아래 링크는 외부 기관의 공개 자료입니다.</p>
  ${Object.keys(catalog.sources).map(source).join('')}
  <h3>Apple 서명</h3><p><a href="https://support.apple.com/en-gb/guide/shortcuts-mac/apd455c82f02/mac" target="_blank" rel="noreferrer">Apple의 명령줄 서명 안내${icon('right')}</a></p><p class="note">서명할 때 Apple에서 생성 파일의 사본을 받아 검증합니다. 사이트에서 학생 정보나 입력 내용을 수집하지 않습니다.</p>`);
