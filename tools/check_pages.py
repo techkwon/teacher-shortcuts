@@ -2,6 +2,7 @@
 
 import hashlib
 import json
+import re
 import shutil
 import threading
 import unicodedata
@@ -64,6 +65,12 @@ def stage():
     if len(items) != 300 or {item["id"] for item in items} != expected:
         raise ValueError("학교급별 단축어 ID가 맞지 않습니다.")
 
+    links = [item["icloud"] for item in items if "icloud" in item]
+    if any(
+        not re.fullmatch(r"https://www\.icloud\.com/shortcuts/[0-9a-f]{32}", url)
+        for url in links
+    ) or len(set(links)) != len(links):
+        raise ValueError("iCloud 공유 주소 형식 또는 중복을 확인하세요.")
     files = {}
     for source in (SITE / "files").glob("*.shortcut"):
         key = unicodedata.normalize("NFC", source.name)
